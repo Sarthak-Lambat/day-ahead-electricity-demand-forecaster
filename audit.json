@@ -1,0 +1,492 @@
+{
+  "energy": {
+    "rows": 35064,
+    "columns": [
+      "time",
+      "generation biomass",
+      "generation fossil brown coal/lignite",
+      "generation fossil coal-derived gas",
+      "generation fossil gas",
+      "generation fossil hard coal",
+      "generation fossil oil",
+      "generation fossil oil shale",
+      "generation fossil peat",
+      "generation geothermal",
+      "generation hydro pumped storage aggregated",
+      "generation hydro pumped storage consumption",
+      "generation hydro run-of-river and poundage",
+      "generation hydro water reservoir",
+      "generation marine",
+      "generation nuclear",
+      "generation other",
+      "generation other renewable",
+      "generation solar",
+      "generation waste",
+      "generation wind offshore",
+      "generation wind onshore",
+      "forecast solar day ahead",
+      "forecast wind offshore eday ahead",
+      "forecast wind onshore day ahead",
+      "total load forecast",
+      "total load actual",
+      "price day ahead",
+      "price actual"
+    ],
+    "full_duplicate_rows": 0,
+    "time": {
+      "min": "2015-01-01T00:00:00+01:00",
+      "max": "2018-12-31T23:00:00+01:00",
+      "offsets": [
+        "1:00:00",
+        "2:00:00"
+      ],
+      "unique_local_instants": 35064,
+      "unique_utc_instants": 35064,
+      "duplicate_local_wall_times": 4,
+      "duplicate_utc_instants": 0,
+      "utc_deltas": {
+        "1:00:00": 35063
+      },
+      "years": {
+        "2015": 8760,
+        "2016": 8784,
+        "2017": 8760,
+        "2018": 8760
+      }
+    },
+    "numeric": {
+      "generation biomass": {
+        "missing": 19,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 592.0,
+        "negative": 0
+      },
+      "generation fossil brown coal/lignite": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 999.0,
+        "negative": 0
+      },
+      "generation fossil coal-derived gas": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "negative": 0
+      },
+      "generation fossil gas": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 20034.0,
+        "negative": 0
+      },
+      "generation fossil hard coal": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 8359.0,
+        "negative": 0
+      },
+      "generation fossil oil": {
+        "missing": 19,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 449.0,
+        "negative": 0
+      },
+      "generation fossil oil shale": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "negative": 0
+      },
+      "generation fossil peat": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "negative": 0
+      },
+      "generation geothermal": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "negative": 0
+      },
+      "generation hydro pumped storage aggregated": {
+        "missing": 35064,
+        "invalid_or_nonfinite": 0,
+        "min": null,
+        "max": null,
+        "negative": 0
+      },
+      "generation hydro pumped storage consumption": {
+        "missing": 19,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 4523.0,
+        "negative": 0
+      },
+      "generation hydro run-of-river and poundage": {
+        "missing": 19,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 2000.0,
+        "negative": 0
+      },
+      "generation hydro water reservoir": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 9728.0,
+        "negative": 0
+      },
+      "generation marine": {
+        "missing": 19,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "negative": 0
+      },
+      "generation nuclear": {
+        "missing": 17,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 7117.0,
+        "negative": 0
+      },
+      "generation other": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 106.0,
+        "negative": 0
+      },
+      "generation other renewable": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 119.0,
+        "negative": 0
+      },
+      "generation solar": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 5792.0,
+        "negative": 0
+      },
+      "generation waste": {
+        "missing": 19,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 357.0,
+        "negative": 0
+      },
+      "generation wind offshore": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 0.0,
+        "negative": 0
+      },
+      "generation wind onshore": {
+        "missing": 18,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 17436.0,
+        "negative": 0
+      },
+      "forecast solar day ahead": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 5836.0,
+        "negative": 0
+      },
+      "forecast wind offshore eday ahead": {
+        "missing": 35064,
+        "invalid_or_nonfinite": 0,
+        "min": null,
+        "max": null,
+        "negative": 0
+      },
+      "forecast wind onshore day ahead": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 237.0,
+        "max": 17430.0,
+        "negative": 0
+      },
+      "total load forecast": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 18105.0,
+        "max": 41390.0,
+        "negative": 0
+      },
+      "total load actual": {
+        "missing": 36,
+        "invalid_or_nonfinite": 0,
+        "min": 18041.0,
+        "max": 41015.0,
+        "negative": 0
+      },
+      "price day ahead": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 2.06,
+        "max": 101.99,
+        "negative": 0
+      },
+      "price actual": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 9.33,
+        "max": 116.8,
+        "negative": 0
+      }
+    },
+    "target_missing_timestamps": [
+      "2015-01-05 12:00:00+01:00",
+      "2015-01-05 13:00:00+01:00",
+      "2015-01-05 14:00:00+01:00",
+      "2015-01-05 15:00:00+01:00",
+      "2015-01-05 16:00:00+01:00",
+      "2015-01-05 17:00:00+01:00",
+      "2015-01-28 13:00:00+01:00",
+      "2015-02-01 07:00:00+01:00",
+      "2015-02-01 08:00:00+01:00",
+      "2015-02-01 09:00:00+01:00",
+      "2015-02-01 12:00:00+01:00",
+      "2015-02-01 13:00:00+01:00",
+      "2015-02-01 14:00:00+01:00",
+      "2015-02-01 15:00:00+01:00",
+      "2015-02-01 16:00:00+01:00",
+      "2015-02-01 17:00:00+01:00",
+      "2015-02-01 18:00:00+01:00",
+      "2015-02-01 19:00:00+01:00",
+      "2015-04-05 03:00:00+02:00",
+      "2015-04-16 09:00:00+02:00",
+      "2015-04-20 08:00:00+02:00",
+      "2015-04-23 21:00:00+02:00",
+      "2015-05-02 10:00:00+02:00",
+      "2015-05-29 03:00:00+02:00",
+      "2015-10-02 08:00:00+02:00",
+      "2015-10-02 11:00:00+02:00",
+      "2015-12-02 09:00:00+01:00",
+      "2016-04-25 05:00:00+02:00",
+      "2016-04-25 07:00:00+02:00",
+      "2016-05-10 23:00:00+02:00",
+      "2016-07-09 22:00:00+02:00",
+      "2016-09-28 09:00:00+02:00",
+      "2017-11-14 12:00:00+01:00",
+      "2017-11-14 19:00:00+01:00",
+      "2018-06-11 18:00:00+02:00",
+      "2018-07-11 09:00:00+02:00"
+    ]
+  },
+  "weather": {
+    "rows": 178396,
+    "columns": [
+      "dt_iso",
+      "city_name",
+      "temp",
+      "temp_min",
+      "temp_max",
+      "pressure",
+      "humidity",
+      "wind_speed",
+      "wind_deg",
+      "rain_1h",
+      "rain_3h",
+      "snow_3h",
+      "clouds_all",
+      "weather_id",
+      "weather_main",
+      "weather_description",
+      "weather_icon"
+    ],
+    "full_duplicate_rows": 21,
+    "time": {
+      "min": "2015-01-01T00:00:00+01:00",
+      "max": "2018-12-31T23:00:00+01:00",
+      "offsets": [
+        "1:00:00",
+        "2:00:00"
+      ],
+      "unique_local_instants": 35064,
+      "unique_utc_instants": 35064,
+      "duplicate_local_wall_times": 35060,
+      "duplicate_utc_instants": 35064,
+      "utc_deltas": {
+        "0:00:00": 143332,
+        "1:00:00": 35063
+      },
+      "years": {
+        "2015": 44070,
+        "2016": 44596,
+        "2017": 44647,
+        "2018": 45083
+      }
+    },
+    "city_labels_raw": {
+      "Valencia": 35145,
+      "Madrid": 36267,
+      "Bilbao": 35951,
+      " Barcelona": 35476,
+      "Seville": 35557
+    },
+    "city_summaries": {
+      "Barcelona": {
+        "rows": 35476,
+        "unique_city_timestamps": 35064,
+        "duplicate_key_groups": 393,
+        "duplicate_extra_rows": 412,
+        "duplicate_groups_with_numeric_disagreement": 0,
+        "missing_energy_timestamps": 0,
+        "extra_timestamps_outside_energy": 0
+      },
+      "Bilbao": {
+        "rows": 35951,
+        "unique_city_timestamps": 35064,
+        "duplicate_key_groups": 843,
+        "duplicate_extra_rows": 887,
+        "duplicate_groups_with_numeric_disagreement": 0,
+        "missing_energy_timestamps": 0,
+        "extra_timestamps_outside_energy": 0
+      },
+      "Madrid": {
+        "rows": 36267,
+        "unique_city_timestamps": 35064,
+        "duplicate_key_groups": 1011,
+        "duplicate_extra_rows": 1203,
+        "duplicate_groups_with_numeric_disagreement": 0,
+        "missing_energy_timestamps": 0,
+        "extra_timestamps_outside_energy": 0
+      },
+      "Seville": {
+        "rows": 35557,
+        "unique_city_timestamps": 35064,
+        "duplicate_key_groups": 470,
+        "duplicate_extra_rows": 493,
+        "duplicate_groups_with_numeric_disagreement": 0,
+        "missing_energy_timestamps": 0,
+        "extra_timestamps_outside_energy": 0
+      },
+      "Valencia": {
+        "rows": 35145,
+        "unique_city_timestamps": 35064,
+        "duplicate_key_groups": 81,
+        "duplicate_extra_rows": 81,
+        "duplicate_groups_with_numeric_disagreement": 0,
+        "missing_energy_timestamps": 0,
+        "extra_timestamps_outside_energy": 0
+      }
+    },
+    "numeric": {
+      "temp": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 262.24,
+        "max": 315.6,
+        "negative": 0
+      },
+      "temp_min": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 262.24,
+        "max": 315.15,
+        "negative": 0
+      },
+      "temp_max": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 262.24,
+        "max": 321.15,
+        "negative": 0
+      },
+      "pressure": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 1008371.0,
+        "negative": 0
+      },
+      "humidity": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 100.0,
+        "negative": 0
+      },
+      "wind_speed": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 133.0,
+        "negative": 0
+      },
+      "wind_deg": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 360.0,
+        "negative": 0
+      },
+      "rain_1h": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 12.0,
+        "negative": 0
+      },
+      "rain_3h": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 2.315,
+        "negative": 0
+      },
+      "snow_3h": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 21.5,
+        "negative": 0
+      },
+      "clouds_all": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 0.0,
+        "max": 100.0,
+        "negative": 0
+      },
+      "weather_id": {
+        "missing": 0,
+        "invalid_or_nonfinite": 0,
+        "min": 200.0,
+        "max": 804.0,
+        "negative": 0
+      }
+    },
+    "physical_range_flags": {
+      "temp": 0,
+      "temp_min": 0,
+      "temp_max": 0,
+      "pressure": 48,
+      "humidity": 0,
+      "wind_speed": 0,
+      "wind_deg": 0,
+      "rain_1h": 0,
+      "rain_3h": 0,
+      "snow_3h": 0,
+      "clouds_all": 0
+    }
+  }
+}

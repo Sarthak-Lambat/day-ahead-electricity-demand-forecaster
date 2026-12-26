@@ -1,0 +1,8 @@
+# Raw source data is supplied locally and intentionally excluded from git.
+data/raw/*.csv
+
+# Generated audit/model reports and local environments.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

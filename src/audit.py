@@ -1,3 +1,4 @@
+
 """Read-only data audit for the raw energy and weather CSV files.
 
 The audit deliberately uses Python's standard library so it can run before the

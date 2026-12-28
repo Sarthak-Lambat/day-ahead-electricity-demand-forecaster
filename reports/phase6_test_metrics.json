@@ -1,0 +1,36 @@
+{
+  "random_seed": 42,
+  "train_rows": 17151,
+  "validation_rows": 8660,
+  "test_rows_with_features": 8756,
+  "selected_model": "lightgbm",
+  "selection_rule": "LightGBM was selected using 2017 validation metrics; no 2018 metric was used for selection.",
+  "test_metrics": {
+    "ridge": {
+      "n": 8756,
+      "mae_mw": 2057.8645902130334,
+      "rmse_mw": 2735.787069006917,
+      "mape_pct": 7.108649213259456
+    },
+    "lightgbm": {
+      "n": 8756,
+      "mae_mw": 1848.7671413720518,
+      "rmse_mw": 2576.6879114304375,
+      "mape_pct": 6.356481411453635
+    },
+    "same_hour_last_week": {
+      "n": 8756,
+      "mae_mw": 2632.2502284148013,
+      "rmse_mw": 3803.8779544496565,
+      "mape_pct": 9.082775998603042,
+      "coverage_pct": 100.0
+    },
+    "operator": {
+      "n": 8756,
+      "mae_mw": 269.8233211512106,
+      "rmse_mw": 389.3323672789809,
+      "mape_pct": 0.9257434426281232,
+      "coverage_pct": 100.0
+    }
+  }
+}

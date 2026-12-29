@@ -126,6 +126,35 @@ Launch the app after Phase 6 has generated its prediction artifacts:
 streamlit run app.py
 ```
 
+### Using the deployed app
+
+The deployed dashboard is a presentation layer over the committed Phase 6 artifacts. It does not retrain a model in the browser and it does not use actual demand from the selected date to create a forecast. This makes the demo reproducible: every visitor sees the same locked 2018 predictions used in the final evaluation.
+
+1. **Choose a target date.** Use the sidebar selector to choose any available 2018 test date. The status banner identifies whether the day is a Spanish holiday and whether daylight-saving time is active.
+2. **Choose comparison lines.** The sidebar can show or hide LightGBM, Ridge, the same-local-hour-last-week baseline, and the supplied operator forecast.
+3. **Read the Forecast explorer tab.** The line chart uses Spain local wall-clock hours. Actual demand is visible because the selected date is historical; in a real forecast issued before the day begins, that actual line would not yet exist. The table shows each hourly prediction and the LightGBM error. Use **Download this day's predictions** to save the selected date as CSV.
+4. **Use Day diagnostics to explain mistakes.** Select a method to see that day's MAE, RMSE, MAPE, average signed bias, error by hour, and three largest misses. Positive errors mean over-forecasting; negative errors mean under-forecasting.
+5. **Use Test-set context to avoid over-interpreting one day.** This tab compares all methods on the full 2018 holdout and lets you inspect error by hour, month, or holiday status. It also displays the LightGBM importance ranking.
+6. **Use How it works during an interview.** This tab explains the 12:00 Europe/Madrid cutoff, chronological split, feature groups, and why the baselines are included.
+7. **Open Data audit facts for provenance.** The expandable section summarizes energy rows, weather rows, missing target rows, city count, and duplicate weather records found before cleaning.
+
+### Deploying and updating the app
+
+For Streamlit Community Cloud, create an app from the public GitHub repository with:
+
+```text
+Repository: Sarthak-Lambat/day-ahead-electricity-demand-forecaster
+Branch: main
+Main file: app.py
+Python: 3.11
+```
+
+`requirements.txt` is in the repository root, and all files read by the dashboard under `reports/` are committed. The raw CSVs are intentionally not needed by the deployed dashboard. If you change the model or regenerate the Phase 6 artifacts, commit the updated code and reports and push to `main`; Streamlit Community Cloud will rebuild the app from that commit.
+
+The app URL created for this project is:
+
+<https://day-ahead-electricity-demand-forecaster-npwh5jigqkmujjwi9mat69.streamlit.app/>
+
 ## Tests and reproducibility
 
 The test suite covers timestamp parsing, DST-aware cutoff behavior, rejection of future features, weather deduplication, pressure normalization, database row counts, and baseline source timing.

@@ -240,6 +240,130 @@ def render_method_tab() -> None:
     )
 
 
+def render_glossary_tab() -> None:
+    st.subheader("Project glossary")
+    st.write(
+        "Use this page to explain the dashboard in an interview. Each entry defines the term, shows how it is calculated here, and explains why it matters for a day-ahead electricity forecast."
+    )
+
+    st.markdown("### Forecasting and time")
+    with st.expander("Day-ahead forecast / target", expanded=True):
+        st.markdown(
+            "**Meaning:** A forecast made one local day before the demand occurs. The **target** is Spain's actual total load for each target hour, measured in MW.\n\n"
+            "**In this project:** A target date D contains the 24 next-day hourly demand values that the system is trying to predict. The app displays those historical actuals only for evaluation; they would not be available when the real forecast is issued."
+        )
+    with st.expander("Issue time and cutoff"):
+        st.markdown(
+            "**Meaning:** The issue time is when a forecast becomes available. The **cutoff** is the latest timestamp a feature may use.\n\n"
+            "**Calculation here:** For every target hour on date D, `forecast_cutoff = D−1 at 12:00 Europe/Madrid`. The feature test rejects any source timestamp after that cutoff.\n\n"
+            "**Why it matters:** Without a cutoff, a model can accidentally use information that would not exist at forecast time and produce an unrealistically good score."
+        )
+    with st.expander("Local time, UTC, and daylight saving time (DST)"):
+        st.markdown(
+            "**Meaning:** UTC is a stable global clock; Europe/Madrid local time is the clock used by Spanish operations. DST changes the local UTC offset.\n\n"
+            "**Calculation here:** Source timestamps are joined in UTC, while hour, weekday, holidays, cutoffs, and the weekly baseline are calculated in `Europe/Madrid`. On DST transition days, the same local hour is not assumed to be exactly 168 UTC hours away.\n\n"
+            "**Why it matters:** A fixed UTC subtraction can select the wrong wall-clock hour around the spring and autumn clock changes."
+        )
+    with st.expander("Chronological split, validation, and holdout test"):
+        st.markdown(
+            "**Meaning:** The train set fits the model, validation helps choose the model, and the holdout test estimates final performance.\n\n"
+            "**Calculation here:** Train = 2015–2016, validation = 2017, test = 2018. No random split is used because future observations should not teach a model about the past. The 2018 test set is read only for the final evaluation."
+        )
+
+    st.markdown("### Metrics and comparisons")
+    with st.expander("MAE — mean absolute error", expanded=True):
+        st.markdown(
+            "**Formula:** `MAE = mean(|forecast − actual|)`\n\n"
+            "**Units:** MW.\n\n"
+            "**In this project:** It is the average size of the forecast miss, ignoring whether the model was too high or too low. It is easy to explain to a grid-planning audience and is the primary intuitive accuracy measure."
+        )
+    with st.expander("RMSE — root mean squared error"):
+        st.markdown(
+            "**Formula:** `RMSE = sqrt(mean((forecast − actual)²))`\n\n"
+            "**Units:** MW.\n\n"
+            "**In this project:** Squaring makes large misses count more heavily than MAE. Comparing RMSE with MAE helps reveal whether a model occasionally makes especially large errors."
+        )
+    with st.expander("MAPE — mean absolute percentage error"):
+        st.markdown(
+            "**Formula:** `MAPE = 100 × mean(|forecast − actual| / |actual|)`\n\n"
+            "**Units:** percent.\n\n"
+            "**In this project:** It expresses the typical miss relative to demand size, which makes comparisons easier across hours. Demand is always positive here, but MAPE can be unstable for targets close to zero."
+        )
+    with st.expander("Bias / signed error"):
+        st.markdown(
+            "**Formula:** `bias = mean(forecast − actual)`\n\n"
+            "**Interpretation:** Positive bias means systematic over-forecasting; negative bias means under-forecasting. Unlike MAE, positive and negative errors can cancel.\n\n"
+            "**In this project:** The Day diagnostics tab shows bias for the selected date so an interviewer can distinguish a consistently high forecast from a forecast with balanced random errors."
+        )
+    with st.expander("Peak demand and coverage"):
+        st.markdown(
+            "**Peak demand:** The largest actual hourly load on the selected date. The app reports its local hour because a model can have a reasonable average error yet miss the daily peak.\n\n"
+            "**Coverage:** The percentage of eligible rows for which a method produced a prediction. The learned models have 100% coverage on the evaluated feature rows; baseline coverage is reported separately because a historical source can be missing."
+        )
+    with st.expander("Baseline and operator forecast"):
+        st.markdown(
+            "**Baseline:** A simple comparison rule that answers, 'Does the model improve on a reasonable shortcut?'\n\n"
+            "**Weekly baseline here:** Uses actual demand from the same Spain-local hour seven local calendar days earlier.\n\n"
+            "**Operator forecast here:** The dataset's supplied `total load forecast`. It is useful context, but its issue timestamp is not documented, so it is not treated as a confirmed 12:00-cutoff competitor."
+        )
+
+    st.markdown("### Features and model terms")
+    with st.expander("Feature, lag, and leakage"):
+        st.markdown(
+            "**Feature:** An input variable used to make a prediction. A **lag** is a value from an earlier time, such as demand 24 hours before the cutoff.\n\n"
+            "**Leakage:** Information from after the issue cutoff, or information derived from the target being predicted, accidentally entering a feature.\n\n"
+            "**In this project:** Every demand and weather source timestamp is recorded and checked against the cutoff. This is why a feature can be both predictive and admissible."
+        )
+    with st.expander("Weather lags and five-city aggregation"):
+        st.markdown(
+            "Weather features are the equal-weight mean of Madrid, Barcelona, Valencia, Seville, and Bilbao after cleaning. The model uses weather at the cutoff and 24 hours earlier, not weather observed during the target hours.\n\n"
+            "Equal weighting is used because the source provides no population, demand-zone, or grid-weight metadata. It is transparent and reproducible, but it is a proxy for national conditions."
+        )
+    with st.expander("Heating degree, cooling degree, and temperature response"):
+        st.markdown(
+            "Using an 18°C reference temperature: `heating_degree = max(18 − temperature, 0)` and `cooling_degree = max(temperature − 18, 0)`. The model also receives `cooling_degree²`.\n\n"
+            "**Why:** Electricity demand can increase in both cold and hot conditions because of heating and air conditioning. These piecewise features represent that U-shaped relationship more clearly than one raw temperature coefficient."
+        )
+    with st.expander("Calendar features, holiday, and reference coding"):
+        st.markdown(
+            "Calendar features represent recurring demand patterns: local hour, weekday, month, Spanish holiday flag, DST flag, and cyclic day-of-year terms.\n\n"
+            "Reference coding omits one category from each one-hot family so a linear model does not receive redundant columns. For example, weekday indicators compare the other weekdays with one reference weekday."
+        )
+    with st.expander("Ridge regression and regularization"):
+        st.markdown(
+            "**Meaning:** Ridge is a linear regression model with a penalty on large coefficients. Its objective adds `alpha × sum(coefficient²)` to the squared-error loss.\n\n"
+            "**In this project:** Demand lags are correlated with one another, so a small `alpha = 1.0` stabilizes the coefficients while keeping the model linear and explainable. Standardization puts MW features and 0/1 calendar indicators on comparable scales."
+        )
+    with st.expander("LightGBM"):
+        st.markdown(
+            "**Meaning:** LightGBM is a gradient-boosted decision-tree model. It builds many small trees sequentially, with each tree correcting errors left by earlier trees.\n\n"
+            "**In this project:** It can learn nonlinear temperature effects and interactions such as 'weekday × hour' without manually specifying every interaction. Its 2017 validation result selected it over Ridge; the test result was then reported once."
+        )
+    with st.expander("Feature importance"):
+        st.markdown(
+            "The importance chart uses LightGBM split importance: how often a feature was selected to split a tree, aggregated across the model.\n\n"
+            "**In this project:** The weekly demand lag and annual seasonality terms rank highly, which is consistent with electricity demand having strong persistence and seasonal structure. Importance is a ranking signal, not a causal effect and not a signed coefficient."
+        )
+
+    st.markdown("### Data and deployment terms")
+    with st.expander("Audit, duplicate, missing target, and impossible sensor value"):
+        st.markdown(
+            "**Audit:** A read-only inspection of schema, timestamps, duplicates, missingness, ranges, and physical plausibility before modeling.\n\n"
+            "**Duplicate:** Multiple weather records for the same city and UTC timestamp. The pipeline deduplicates them deterministically before aggregation.\n\n"
+            "**Missing target:** An hour without actual load. It is retained for audit but excluded from supervised training and evaluation; labels are not imputed.\n\n"
+            "**Impossible sensor value:** A value outside a physically plausible range, such as negative wind speed or humidity outside 0–100%. The cleaning pipeline flags and converts invalid measurements to missing rather than silently trusting them."
+        )
+    with st.expander("SQLite modeling table"):
+        st.markdown(
+            "SQLite is a file-based relational database. Here it stores the raw payloads, cleaned city-hour weather, and one modeling row per energy timestamp. It makes joins, audit queries, and reproducible feature construction easier than repeatedly parsing two CSV files."
+        )
+    with st.expander("Frozen predictions and deployment"):
+        st.markdown(
+            "**Frozen predictions:** Phase 6 model outputs saved to `reports/phase6_test_predictions.csv`. The app reads those artifacts instead of retraining, so the public dashboard matches the reported evaluation.\n\n"
+            "**Deployment:** Streamlit Community Cloud checks out the GitHub repository, installs `requirements.txt`, and runs `app.py`. Pushing a new commit to `main` triggers a rebuild; raw CSVs are not required by the dashboard because the Phase 6 artifacts are committed."
+        )
+
+
 def main() -> None:
     required = [PREDICTIONS_PATH, METRICS_PATH, IMPORTANCE_PATH, BREAKDOWN_PATH]
     missing = [path.name for path in required if not path.exists()]
@@ -305,8 +429,8 @@ def main() -> None:
     cards[2].metric("LightGBM MAPE", f"{lightgbm_mape:.2f}%")
     cards[3].metric("Actual peak", format_number(peak_actual), f"hour {peak_hour:02d}:00")
 
-    forecast_tab, diagnostics_tab, test_tab, method_tab = st.tabs(
-        ["Forecast explorer", "Day diagnostics", "Test-set context", "How it works"]
+    forecast_tab, diagnostics_tab, test_tab, method_tab, glossary_tab = st.tabs(
+        ["Forecast explorer", "Day diagnostics", "Test-set context", "How it works", "Glossary"]
     )
     with forecast_tab:
         render_forecast_tab(selected, shown_methods, selected_date)
@@ -316,6 +440,8 @@ def main() -> None:
         render_test_context(metrics, importance, breakdown, selected_method)
     with method_tab:
         render_method_tab()
+    with glossary_tab:
+        render_glossary_tab()
 
     with st.expander("Data audit facts"):
         if audit:

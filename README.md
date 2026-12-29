@@ -136,7 +136,8 @@ The deployed dashboard is a presentation layer over the committed Phase 6 artifa
 4. **Use Day diagnostics to explain mistakes.** Select a method to see that day's MAE, RMSE, MAPE, average signed bias, error by hour, and three largest misses. Positive errors mean over-forecasting; negative errors mean under-forecasting.
 5. **Use Test-set context to avoid over-interpreting one day.** This tab compares all methods on the full 2018 holdout and lets you inspect error by hour, month, or holiday status. It also displays the LightGBM importance ranking.
 6. **Use How it works during an interview.** This tab explains the 12:00 Europe/Madrid cutoff, chronological split, feature groups, and why the baselines are included.
-7. **Open Data audit facts for provenance.** The expandable section summarizes energy rows, weather rows, missing target rows, city count, and duplicate weather records found before cleaning.
+7. **Open the Glossary tab.** It defines terms such as MAE, RMSE, MAPE, bias, lag, leakage, DST, heating/cooling degree, Ridge, LightGBM, feature importance, baseline, coverage, and frozen predictions. Each entry explains both the calculation and its relevance to this project.
+8. **Open Data audit facts for provenance.** The expandable section summarizes energy rows, weather rows, missing target rows, city count, and duplicate weather records found before cleaning.
 
 ### Deploying and updating the app
 
